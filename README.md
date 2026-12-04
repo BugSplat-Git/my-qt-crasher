@@ -13,18 +13,19 @@
 
 ## 👋 Introduction
 
-This sample demonstrates cross-platform crash reporting with [BugSplat](https://bugsplat.com), [Crashpad](https://chromium.googlesource.com/crashpad/crashpad/+/master/README.md), and [Qt](https://www.qt.io/). Additionally, my-qt-crasher uses [symbol-upload](https://github.com/BugSplat-Git/symbol-upload) to generate [symbol files](https://chromium.googlesource.com/breakpad/breakpad/+/master/docs/symbol_files.md) and upload them to BugSplat
+This sample demonstrates cross-platform crash reporting with [BugSplat](https://bugsplat.com), [Crashpad](https://chromium.googlesource.com/crashpad/crashpad/+/master/README.md), and [Qt](https://www.qt.io/). Additionally, my-qt-crasher uses the [BugSplat CLI](https://github.com/BugSplat-Git/bugsplat-cli) to generate [symbol files](https://chromium.googlesource.com/breakpad/breakpad/+/master/docs/symbol_files.md) and upload them to BugSplat
 
 For more information about how to configure Crashpad in your Qt application please see the BugSplat [docs](https://docs.bugsplat.com/introduction/getting-started/integrations/cross-platform/qt).
 
 ## 📋 Steps
 
 1. Download and install [Qt Creator](https://www.qt.io/download)
-2. Open myQtCrasher.pro
-3. Build > Run to run without the debugger attached
-4. Click the button to generate a crash report
-5. Log into BugSplat using our public account fred@bugsplat.com and the password Flintstone
-6. Click the link in the ID column on the [Crashes](https://app.bugsplat.com/v2/crashes?database=Fred&c0=appName&f0=EQUAL&v0=myQtCrasher) page to see detailed information similar to what you would see in your debugger
+2. To upload symbols, set `BUGSPLAT_CLIENT_ID` and `BUGSPLAT_CLIENT_SECRET` in the environment Qt Creator builds in (Projects > Build Environment) to an OAuth Client ID and Client Secret for the database set in `myQtCrasher.pro`, created on the [Integrations](https://app.bugsplat.com/v2/database/integrations#oauth) page. Without them the build skips the symbol upload
+3. Open myQtCrasher.pro
+4. Build > Run to run without the debugger attached
+5. Click the button to generate a crash report
+6. Log into BugSplat using our public account fred@bugsplat.com and the password Flintstone
+7. Click the link in the ID column on the [Crashes](https://app.bugsplat.com/v2/crashes?database=Fred&c0=appName&f0=EQUAL&v0=myQtCrasher) page to see detailed information similar to what you would see in your debugger
 
 **Crashes Page**
 <img width="1728" alt="BugSplat Crashes Page" src="https://github.com/BugSplat-Git/my-qt-crasher/assets/2646053/174d9e4e-f55d-4a25-b604-252912cd6c67">
@@ -46,7 +47,7 @@ BugSplat has created a [Crashpad fork](https://github.com/BugSplat-Git/crashpad)
 
 ### Additional Considerations
 
-If you change the BugSplat `database`, `application`, or `version` values in `main.cpp`, be sure to update the corresponding variables in the [myQtCrasher.pro file](https://github.com/BugSplat-Git/my-qt-crasher/blob/fc55bad38929f21a431c965abcfd3a17b1b91e45/myQtCrasher.pro#L38-L43). The `symbols.sh` scripts are responsible for running `symbol-upload` on macOS and Linux. Likewise, `symbols.ps1` is responsible for running `symbol-upload` on Windows. If the values passed to `symbols.sh` or `symbols.ps1` via the `QMAKE_POST_LINK` command are wrong then you will not see file names or line numbers in your crash reports.
+If you change the BugSplat `database`, `application`, or `version` values in `main.cpp`, be sure to update the corresponding variables in the [myQtCrasher.pro file](https://github.com/BugSplat-Git/my-qt-crasher/blob/fc55bad38929f21a431c965abcfd3a17b1b91e45/myQtCrasher.pro#L38-L43). The `symbols.sh` scripts are responsible for running `bugsplat symbols upload` on macOS and Linux. Likewise, `symbols.ps1` is responsible for running `bugsplat symbols upload` on Windows. Each script downloads a pinned release of the BugSplat CLI to `Crashpad/Tools` the first time it runs and checks its SHA-256 before using it. If the values passed to `symbols.sh` or `symbols.ps1` via the `QMAKE_POST_LINK` command are wrong then you will not see file names or line numbers in your crash reports.
 
 ## 👷 Support
 
