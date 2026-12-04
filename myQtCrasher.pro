@@ -100,7 +100,8 @@ win32 {
     # Copy crashpad_handler, attachment.txt to build directory, and upload symbols
     QMAKE_POST_LINK += "mkdir $$shell_path($$OUT_PWD)\crashpad"
     QMAKE_POST_LINK += "& copy /y $$shell_path($$PWD)\Crashpad\Bin\Windows\crashpad_handler.exe $$shell_path($$OUT_PWD)\crashpad\crashpad_handler.exe"
-    QMAKE_POST_LINK += "&& powershell -ExecutionPolicy Bypass -NoProfile -Command \"& {& '$$shell_path($$PWD)\Crashpad\Tools\Windows\symbols.ps1' -rootPath '$$shell_path($$PWD)' -symbolsDir '$$shell_path($$EXEDIR)' -database '$$BUGSPLAT_DATABASE' -appName '$$BUGSPLAT_APPLICATION' -version '$$BUGSPLAT_VERSION'}\""
+    # -File, not -Command: -Command drops the script's exit code, so a failed upload didn't fail the build
+    QMAKE_POST_LINK += "&& powershell -ExecutionPolicy Bypass -NoProfile -File \"$$shell_path($$PWD)\Crashpad\Tools\Windows\symbols.ps1\" -rootPath \"$$shell_path($$PWD)\" -symbolsDir \"$$shell_path($$EXEDIR)\" -database \"$$BUGSPLAT_DATABASE\" -appName \"$$BUGSPLAT_APPLICATION\" -version \"$$BUGSPLAT_VERSION\""
     QMAKE_POST_LINK += "&& copy /y $$shell_path($$PWD)\Crashpad\attachment.txt $$shell_path($$OUT_PWD)\attachment.txt"
 }
 
