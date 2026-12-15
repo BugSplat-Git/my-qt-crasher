@@ -15,8 +15,8 @@ if (-not $env:BUGSPLAT_CLIENT_ID -or -not $env:BUGSPLAT_CLIENT_SECRET) {
 
 # The BugSplat CLI release to download. To move to a newer release, change both values; the
 # checksum is in the .sha256 file beside the archive on the release page.
-$cliVersion = "0.2.0"
-$cliSha256 = "REPLACE_WITH_V0.2.0_SHA256"
+$cliVersion = "0.4.0"
+$cliSha256 = "7c73f67c95ceba357097d28d4599c8b5054c74e7c11128e4c2de30d44e319cc8"
 
 $cliDir = Join-Path $rootPath "Crashpad\Tools\Windows\bugsplat-cli-$cliVersion"
 $cli = Join-Path $cliDir "bugsplat.exe"
@@ -24,11 +24,6 @@ $symbolFile = "$appName.exe"
 
 # Download the BugSplat CLI if this version isn't there yet
 if (-not (Test-Path $cli)) {
-    if ($cliSha256 -like "REPLACE_WITH_*") {
-        Write-Error "The BugSplat CLI checksum in $PSCommandPath is a placeholder. Set `$cliSha256 to the SHA-256 of the v$cliVersion Windows archive."
-        exit 1
-    }
-
     $archiveName = "bugsplat-cli-x86_64-pc-windows-msvc.zip"
     $url = "https://github.com/BugSplat-Git/bugsplat-cli/releases/download/v$cliVersion/$archiveName"
     $tempDir = Join-Path ([System.IO.Path]::GetTempPath()) ([System.IO.Path]::GetRandomFileName())
