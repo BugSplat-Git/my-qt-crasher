@@ -42,9 +42,9 @@ if (-not (Test-Path $cli)) {
             exit 1
         }
 
-        Expand-Archive -Path $archive -DestinationPath (Join-Path $tempDir "extracted") -Force
-        New-Item -ItemType Directory -Path $cliDir -Force | Out-Null
-        Move-Item -Path (Join-Path $tempDir "extracted\bugsplat.exe") -Destination $cli -Force
+        Expand-Archive -Path $archive -DestinationPath (Join-Path $tempDir "extracted") -Force -ErrorAction Stop
+        New-Item -ItemType Directory -Path $cliDir -Force -ErrorAction Stop | Out-Null
+        Move-Item -Path (Join-Path $tempDir "extracted\bugsplat.exe") -Destination $cli -Force -ErrorAction Stop
         Write-Host "Downloaded BugSplat CLI to $cli"
     }
     catch {
