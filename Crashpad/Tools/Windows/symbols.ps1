@@ -7,10 +7,11 @@ param(
 )
 
 # The BugSplat CLI reads the database's OAuth Client ID and Client Secret from these variables.
-# Without them, skip the upload so the sample still builds.
-if (-not $env:BUGSPLAT_CLIENT_ID -or -not $env:BUGSPLAT_CLIENT_SECRET) {
-    Write-Warning "BUGSPLAT_CLIENT_ID and BUGSPLAT_CLIENT_SECRET are not set, so symbols were not uploaded."
-    exit 0
+# Without them, fail the build: crash reports need symbols to show function names and line numbers.
+$missing = @("BUGSPLAT_CLIENT_ID", "BUGSPLAT_CLIENT_SECRET") | Where-Object { -not [Environment]::GetEnvironmentVariable($_) }
+if ($missing) {
+    Write-Error "Missing $($missing -join ' and '). Set BUGSPLAT_CLIENT_ID and BUGSPLAT_CLIENT_SECRET in the build's environment to upload symbols to BugSplat."
+    exit 1
 }
 
 # The BugSplat CLI release to download. To move to a newer release, change both values; the
@@ -56,7 +57,14 @@ if (-not (Test-Path $cli)) {
     }
 }
 
-& $cli symbols upload -b $database -a $appName -v $version -d $symbolsDir -f $symbolFile -m
+# If bugsplat.exe can't start, PowerShell throws and leaves $LASTEXITCODE unset, and "exit $null" exits 0
+try {
+    & $cli symbols upload -b $database -a $appName -v $version -d $symbolsDir -f $symbolFile -m
+}
+catch {
+    Write-Error "Could not start ${cli}: $_"
+    exit 1
+}
 
 if ($LASTEXITCODE -ne 0) {
     Write-Error "Symbol upload failed with exit code $LASTEXITCODE"

@@ -20,7 +20,7 @@ For more information about how to configure Crashpad in your Qt application plea
 ## 📋 Steps
 
 1. Download and install [Qt Creator](https://www.qt.io/download)
-2. To upload symbols, set `BUGSPLAT_CLIENT_ID` and `BUGSPLAT_CLIENT_SECRET` in the environment Qt Creator builds in (Projects > Build Environment) to an OAuth Client ID and Client Secret for the database set in `myQtCrasher.pro`, created on the [Integrations](https://app.bugsplat.com/v2/database/integrations#oauth) page. Without them the build skips the symbol upload
+2. Set `BUGSPLAT_CLIENT_ID` and `BUGSPLAT_CLIENT_SECRET` in the environment Qt Creator builds in (Projects > Build Environment) to an OAuth Client ID and Client Secret for the database set in `myQtCrasher.pro`, created on the [Integrations](https://app.bugsplat.com/v2/database/integrations#oauth) page. The build uploads symbols after linking, and fails if either variable is missing or the upload fails. On Windows, use Build > Rebuild after fixing the problem: the app is already linked, so a normal build would succeed without uploading
 3. Open myQtCrasher.pro
 4. Build > Run to run without the debugger attached
 5. Click the button to generate a crash report

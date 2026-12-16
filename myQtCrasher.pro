@@ -39,7 +39,7 @@ RESOURCES += \
 BUGSPLAT_DATABASE = fred
 BUGSPLAT_APPLICATION = myQtCrasher
 BUGSPLAT_VERSION = 1.2
-# Symbols upload only when BUGSPLAT_CLIENT_ID and BUGSPLAT_CLIENT_SECRET are set in the build's
+# The build uploads symbols, and fails unless BUGSPLAT_CLIENT_ID and BUGSPLAT_CLIENT_SECRET are set in its
 # environment: an OAuth Client ID and Client Secret for the database, from the Integrations page.
 
 # Create a dSYM file for dump_syms
@@ -50,6 +50,13 @@ CONFIG += separate_debug_info
 INCLUDEPATH += $$PWD/Crashpad/Include/crashpad
 INCLUDEPATH += $$PWD/Crashpad/Include/crashpad/third_party/mini_chromium/mini_chromium
 INCLUDEPATH += $$PWD/Crashpad/Include/crashpad/out/Default/gen
+
+# Delete the linked app when a post-link step fails. Otherwise the next make finds it up to date
+# and succeeds without uploading symbols.
+unix {
+    delete_on_error.target = .DELETE_ON_ERROR
+    QMAKE_EXTRA_TARGETS += delete_on_error
+}
 
 # Crashpad rules for MacOS
 macx {
