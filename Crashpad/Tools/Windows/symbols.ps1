@@ -15,8 +15,8 @@ if (-not $env:BUGSPLAT_CLIENT_ID -or -not $env:BUGSPLAT_CLIENT_SECRET) {
 
 # The BugSplat CLI release to download. To move to a newer release, change both values; the
 # checksum is in the .sha256 file beside the archive on the release page.
-$cliVersion = "0.4.0"
-$cliSha256 = "7c73f67c95ceba357097d28d4599c8b5054c74e7c11128e4c2de30d44e319cc8"
+$cliVersion = "0.5.0"
+$cliSha256 = "de773028de720dc98b47f64b9b3902af6a99f35223d4f2231d1efdbe18eb1d71"
 
 $cliDir = Join-Path $rootPath "Crashpad\Tools\Windows\bugsplat-cli-$cliVersion"
 $cli = Join-Path $cliDir "bugsplat.exe"

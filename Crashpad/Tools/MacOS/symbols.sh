@@ -15,15 +15,15 @@ fi
 
 # The BugSplat CLI release to download. To move to a newer release, change the version and
 # both checksums; each is in the .sha256 file beside its archive on the release page.
-cli_version="0.4.0"
+cli_version="0.5.0"
 case "$(uname -m)" in
     arm64)
         cli_target="aarch64-apple-darwin"
-        cli_sha256="8ac1771df42cb7d86cbe616f4be4ccecc366498b9acab388188a88c63fac6e76"
+        cli_sha256="1f71d9046e627442a79b9ba76716ba9e08547dcc717bb377443acc32b43a93e5"
         ;;
     x86_64)
         cli_target="x86_64-apple-darwin"
-        cli_sha256="f5d79ccba4ea64799b1ee60fe2ec1d451987ebe85283755cb0ae54a2f972089e"
+        cli_sha256="2723a46e56b0db2d9c3c759210202e36acf2f403fac0881877e3dac3cebad1b1"
         ;;
     *)
         echo "Error: the BugSplat CLI has no build for $(uname -m)"
