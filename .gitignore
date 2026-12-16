@@ -82,8 +82,5 @@ Thumbs.db
 # Qt
 build
 
-# Symbol Uploaders
-Crashpad/Tools/MacOS/symbol-upload-macos
-Crashpad/Tools/MacOS/symbol-upload-macos-intel
-Crashpad/Tools/Linux/symbol-upload-linux
-Crashpad/Tools/Windows/symbol-upload-windows.exe
+# BugSplat CLI, downloaded by the symbols scripts
+Crashpad/Tools/*/bugsplat-cli-*
