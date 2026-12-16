@@ -15,6 +15,11 @@ for name in BUGSPLAT_CLIENT_ID BUGSPLAT_CLIENT_SECRET; do
     fi
 done
 if [ -n "${missing}" ]; then
+    # GitHub's CodeQL scan builds this project to analyze it, without access to secrets. CodeQL sets this variable.
+    if [ -n "${CODEQL_EXTRACTOR_CPP_ROOT}" ]; then
+        echo "Skipping the BugSplat symbol upload: this is a CodeQL build"
+        exit 0
+    fi
     echo "Error: Missing ${missing}. Set BUGSPLAT_CLIENT_ID and BUGSPLAT_CLIENT_SECRET in the build's environment to upload symbols to BugSplat." >&2
     exit 1
 fi
